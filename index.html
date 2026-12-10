@@ -3,20 +3,236 @@
 <head>
   <meta charset="utf-8">
   <meta name="viewport" content="width=device-width, initial-scale=1">
-  <title>블로그 문의하기</title>
+  <title>온라인 상담신청 | 차근배 법무사 · 세무사 사무소</title>
+  <style>
+    :root {
+      --navy: #192d43;
+      --ivory: #f5f5f2;
+      --gold: #8a7958;
+      --muted: #506071;
+      --line: #d6d8d8;
+    }
+    * { box-sizing: border-box; }
+    body {
+      margin: 0;
+      color: var(--navy);
+      background: var(--ivory);
+      font: 1rem/1.65 system-ui, "Noto Sans KR", "Malgun Gothic",
+        "Apple SD Gothic Neo", sans-serif;
+      word-break: keep-all;
+      overflow-wrap: anywhere;
+    }
+    h1, h2, h3, p { margin: 0; }
+    .layout {
+      display: grid;
+      grid-template-columns: minmax(0, 5fr) minmax(0, 7fr);
+      width: calc(100% - 2rem);
+      max-width: 74rem;
+      margin: clamp(1rem, 5vw, 4rem) auto;
+      border: 1px solid var(--line);
+      border-radius: 1rem;
+      overflow: hidden;
+      background: white;
+    }
+    .office, .application { padding: clamp(1.25rem, 4vw, 3.5rem); }
+    .office { color: white; background: var(--navy); }
+    .office-name { font-weight: 700; }
+    .english {
+      margin-top: .3rem;
+      color: #dfcfaf;
+      font-size: .75rem;
+      font-weight: 700;
+      letter-spacing: .16em;
+    }
+    .intro { margin: clamp(2rem, 5vw, 4.5rem) 0 2rem; }
+    .intro::before {
+      content: "";
+      display: block;
+      width: 2.5rem;
+      height: 2px;
+      margin-bottom: 1.25rem;
+      background: var(--gold);
+    }
+    h1 {
+      font-size: clamp(1.75rem, 3.2vw, 3rem);
+      line-height: 1.26;
+      letter-spacing: -.06em;
+    }
+    .summary { margin-top: 1rem; color: #dbe2e8; }
+    .services, address {
+      padding-top: 1.1rem;
+      border-top: 1px solid #536174;
+    }
+    .services h2 { font-size: 1rem; }
+    .services ul {
+      margin: .65rem 0 1.5rem;
+      padding-left: 1.2rem;
+      color: #e9edf1;
+    }
+    .services li + li { margin-top: .25rem; }
+    .services li::marker { color: #dfcfaf; }
+    address { color: #e9edf1; font-style: normal; }
+    address a { color: white; text-underline-offset: .2em; }
+    .application h2 {
+      font-size: clamp(1.5rem, 2.8vw, 2.25rem);
+      letter-spacing: -.05em;
+    }
+    .description { margin: .35rem 0 1.5rem; color: var(--muted); }
+    form, .fields, .field { display: grid; gap: .9rem; }
+    .fields { grid-template-columns: repeat(2, minmax(0, 1fr)); }
+    .field { min-width: 0; gap: .3rem; }
+    label { font-weight: 700; }
+    .status {
+      margin-left: .25rem;
+      color: var(--muted);
+      font-size: .8125rem;
+      font-weight: 500;
+    }
+    input:not([type="checkbox"]), select, textarea {
+      width: 100%;
+      min-width: 0;
+      min-height: 2.85rem;
+      padding: .55rem .75rem;
+      border: 1px solid #838e99;
+      border-radius: .4rem;
+      color: var(--navy);
+      background: white;
+      font: inherit;
+    }
+    textarea { resize: vertical; }
+    .hint, .privacy p { color: var(--muted); font-size: .875rem; }
+    .privacy {
+      padding: .85rem 1rem;
+      border: 1px solid var(--line);
+      border-radius: .4rem;
+      background: var(--ivory);
+    }
+    .privacy h3 { font-size: .95rem; }
+    .privacy p { margin-top: .25rem; }
+    .consent {
+      display: flex;
+      align-items: center;
+      gap: .6rem;
+      min-height: 2.75rem;
+      padding-top: .35rem;
+      cursor: pointer;
+    }
+    .consent input {
+      flex: none;
+      width: 1.25rem;
+      height: 1.25rem;
+      margin: 0;
+      accent-color: var(--navy);
+    }
+    button {
+      min-height: 3rem;
+      padding: .65rem 1rem;
+      border: 0;
+      border-radius: .4rem;
+      color: white;
+      background: var(--navy);
+      font: inherit;
+      font-weight: 700;
+      cursor: pointer;
+    }
+    button:hover { background: #29435d; }
+    :focus-visible { outline: 2px solid #69593d; outline-offset: 3px; }
+    .office :focus-visible { outline-color: #dfcfaf; }
+    @media (max-width: 48rem) {
+      .layout { grid-template-columns: minmax(0, 1fr); margin-block: 1rem; }
+    }
+    @media (max-width: 34rem) {
+      .fields { grid-template-columns: minmax(0, 1fr); }
+    }
+  </style>
 </head>
 <body>
-  <h1>블로그 문의하기</h1>
-<form action="https://formspree.io/f/mwlbvwjj" method="post">
-  <p>
-    <label for="email">답장받을 이메일</label><br>
-    <input id="email" name="email" type="email" required>
-  </p>
-  <p>
-    <label for="message">문의 내용</label><br>
-    <textarea id="message" name="message" rows="6" required></textarea>
-  </p>
-  <button type="submit">문의 보내기</button>
-</form>  
+  <main class="layout">
+    <section class="office" aria-labelledby="office-heading">
+      <header>
+        <p class="office-name">차근배 법무사 · 세무사 사무소</p>
+        <p class="english" lang="en">CHA LEGAL &amp; TAX OFFICE</p>
+      </header>
+
+      <div class="intro">
+        <h1 id="office-heading">법률과 세무,<br>함께 고민합니다.</h1>
+        <p class="summary">법률과 세무가 교차하는 문제에 대하여 종합적인 해결방안을 모색합니다.</p>
+      </div>
+
+      <section class="services" aria-labelledby="services-heading">
+        <h2 id="services-heading">주요 업무</h2>
+        <ul>
+          <li>상속·증여 및 부동산등기</li>
+          <li>법인등기 및 노무법인</li>
+          <li>민사소송 및 민사집행</li>
+          <li>상속세·증여세·양도소득세</li>
+          <li>세무조사 및 조세불복</li>
+        </ul>
+      </section>
+
+      <address>
+        <p>전화 <a href="tel:0269513775">02-6951-3775</a></p>
+        <p>서울 성동구 성수이로 118</p>
+      </address>
+    </section>
+
+    <section class="application" aria-labelledby="application-heading">
+      <h2 id="application-heading">온라인 상담신청</h2>
+      <p class="description">문의 내용을 남겨주시면 확인 후 연락드리겠습니다.</p>
+
+      <form action="https://formspree.io/f/mwlbvwjj" method="post">
+        <div class="fields">
+          <div class="field">
+            <label for="name">성명 <span class="status">선택</span></label>
+            <input id="name" name="name" type="text" autocomplete="name">
+          </div>
+
+          <div class="field">
+            <label for="email">이메일 <span class="status">필수</span></label>
+            <input id="email" name="email" type="email" autocomplete="email" required>
+          </div>
+
+          <div class="field">
+            <label for="phone">전화번호 <span class="status">선택</span></label>
+            <input id="phone" name="phone" type="tel" autocomplete="tel">
+          </div>
+
+          <div class="field">
+            <label for="category">상담분야 <span class="status">필수</span></label>
+            <select id="category" name="category" required>
+              <option value="" selected disabled>상담분야를 선택해 주세요</option>
+              <option>상속·증여</option>
+              <option>부동산등기</option>
+              <option>법인등기</option>
+              <option>민사소송·집행</option>
+              <option>세무신고</option>
+              <option>세무조사·조세불복</option>
+              <option>기타</option>
+            </select>
+          </div>
+        </div>
+
+        <div class="field">
+          <label for="message">상담내용 <span class="status">필수</span></label>
+          <textarea id="message" name="message" rows="6"
+            aria-describedby="message-hint" required></textarea>
+          <p class="hint" id="message-hint">주민등록번호, 계좌번호 등 상담 접수에 불필요한 개인정보는 입력하지 마세요.</p>
+        </div>
+
+        <section class="privacy" aria-labelledby="privacy-heading">
+          <h3 id="privacy-heading">개인정보 수집·이용 안내</h3>
+          <p id="privacy-purpose">입력하신 정보는 상담 신청 접수 및 회신에 사용됩니다. 상담신청을 제출하려면 동의가 필요합니다.</p>
+          <!-- 배포 전 검토를 거친 개인정보 수집·이용 안내문을 반영합니다. -->
+          <label class="consent" for="privacy-consent">
+            <input id="privacy-consent" name="privacy_consent" type="checkbox"
+              value="동의" aria-describedby="privacy-purpose" required>
+            <span>개인정보 수집·이용에 동의합니다. <span class="status">필수</span></span>
+          </label>
+        </section>
+
+        <button type="submit">상담신청 보내기</button>
+      </form>
+    </section>
+  </main>
 </body>
 </html>
