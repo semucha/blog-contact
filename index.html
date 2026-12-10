@@ -144,6 +144,101 @@
     @media (max-width: 34rem) {
       .fields { grid-template-columns: minmax(0, 1fr); }
     }
+    @media (max-width: 48rem) {
+  .layout { margin-block: .75rem; }
+
+  .office,
+  .office .intro,
+  .office address { display: contents; }
+
+  .office .intro::before { content: none; }
+
+  .office > header,
+  .office h1,
+  .office address > p:first-child {
+    padding-inline: 1.25rem;
+    background: var(--navy);
+    color: white;
+  }
+
+  .office > header {
+    order: 1;
+    padding-top: 1.125rem;
+  }
+
+  .office h1 {
+    order: 2;
+    padding-block: 1rem .5rem;
+    font-size: clamp(1.5rem, 6vw, 2rem);
+  }
+
+  .office h1::before {
+    content: "";
+    display: block;
+    width: 2rem;
+    height: 2px;
+    margin-bottom: .65rem;
+    background: var(--gold);
+  }
+
+  .office address > p:first-child {
+    order: 3;
+    padding-bottom: .75rem;
+    font-size: .9375rem;
+  }
+
+  .office address a {
+    display: inline-flex;
+    align-items: center;
+    min-height: 44px;
+  }
+
+  .application {
+    order: 4;
+    padding: 1.25rem;
+  }
+
+  .description { margin-bottom: 1rem; }
+  .fields { grid-template-columns: minmax(0, 1fr); }
+
+  .application input:not([type="checkbox"]),
+  .application select,
+  .application textarea,
+  .application button { min-height: 48px; }
+
+  .office .summary,
+  .office .services,
+  .office address > p:last-child {
+    padding-inline: 1.25rem;
+    color: var(--navy);
+    background: var(--ivory);
+  }
+
+  .office .summary {
+    order: 5;
+    margin: 0;
+    padding-block: 1rem;
+    border-top: 1px solid var(--line);
+  }
+
+  .office .services {
+    order: 6;
+    padding-top: 0;
+    border: 0;
+  }
+
+  .office .services ul {
+    margin-bottom: .75rem;
+    color: inherit;
+  }
+
+  .office .services li::marker { color: var(--gold); }
+
+  .office address > p:last-child {
+    order: 7;
+    padding-bottom: 1.25rem;
+  }
+}
   </style>
 </head>
 <body>
