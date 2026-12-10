@@ -4,6 +4,7 @@
   <meta charset="utf-8">
   <meta name="viewport" content="width=device-width, initial-scale=1">
   <title>온라인 상담신청 | 차근배 법무사 · 세무사 사무소</title>
+
   <style>
     :root {
       --navy: #192d43;
@@ -12,7 +13,10 @@
       --muted: #506071;
       --line: #d6d8d8;
     }
+
     * { box-sizing: border-box; }
+    [hidden] { display: none !important; }
+
     body {
       margin: 0;
       color: var(--navy);
@@ -22,7 +26,9 @@
       word-break: keep-all;
       overflow-wrap: anywhere;
     }
+
     h1, h2, h3, p { margin: 0; }
+
     .layout {
       display: grid;
       grid-template-columns: minmax(0, 5fr) minmax(0, 7fr);
@@ -34,9 +40,11 @@
       overflow: hidden;
       background: white;
     }
+
     .office, .application { padding: clamp(1.25rem, 4vw, 3.5rem); }
     .office { color: white; background: var(--navy); }
     .office-name { font-weight: 700; }
+
     .english {
       margin-top: .3rem;
       color: #dfcfaf;
@@ -44,7 +52,9 @@
       font-weight: 700;
       letter-spacing: .16em;
     }
+
     .intro { margin: clamp(2rem, 5vw, 4.5rem) 0 2rem; }
+
     .intro::before {
       content: "";
       display: block;
@@ -53,41 +63,51 @@
       margin-bottom: 1.25rem;
       background: var(--gold);
     }
+
     h1 {
       font-size: clamp(1.75rem, 3.2vw, 3rem);
       line-height: 1.26;
       letter-spacing: -.06em;
     }
+
     .summary { margin-top: 1rem; color: #dbe2e8; }
+
     .services, address {
       padding-top: 1.1rem;
       border-top: 1px solid #536174;
     }
+
     .services h2 { font-size: 1rem; }
+
     .services ul {
       margin: .65rem 0 1.5rem;
       padding-left: 1.2rem;
       color: #e9edf1;
     }
+
     .services li + li { margin-top: .25rem; }
     .services li::marker { color: #dfcfaf; }
     address { color: #e9edf1; font-style: normal; }
     address a { color: white; text-underline-offset: .2em; }
+
     .application h2 {
       font-size: clamp(1.5rem, 2.8vw, 2.25rem);
       letter-spacing: -.05em;
     }
+
     .description { margin: .35rem 0 1.5rem; color: var(--muted); }
     form, .fields, .field { display: grid; gap: .9rem; }
     .fields { grid-template-columns: repeat(2, minmax(0, 1fr)); }
     .field { min-width: 0; gap: .3rem; }
     label { font-weight: 700; }
+
     .status {
       margin-left: .25rem;
       color: var(--muted);
       font-size: .8125rem;
       font-weight: 500;
     }
+
     input:not([type="checkbox"]), select, textarea {
       width: 100%;
       min-width: 0;
@@ -99,16 +119,20 @@
       background: white;
       font: inherit;
     }
+
     textarea { resize: vertical; }
     .hint, .privacy p { color: var(--muted); font-size: .875rem; }
+
     .privacy {
       padding: .85rem 1rem;
       border: 1px solid var(--line);
       border-radius: .4rem;
       background: var(--ivory);
     }
+
     .privacy h3 { font-size: .95rem; }
     .privacy p { margin-top: .25rem; }
+
     .consent {
       display: flex;
       align-items: center;
@@ -117,6 +141,7 @@
       padding-top: .35rem;
       cursor: pointer;
     }
+
     .consent input {
       flex: none;
       width: 1.25rem;
@@ -124,6 +149,7 @@
       margin: 0;
       accent-color: var(--navy);
     }
+
     button {
       min-height: 3rem;
       padding: .65rem 1rem;
@@ -135,114 +161,186 @@
       font-weight: 700;
       cursor: pointer;
     }
+
     button:hover { background: #29435d; }
+    button:disabled { opacity: .7; cursor: wait; }
     :focus-visible { outline: 2px solid #69593d; outline-offset: 3px; }
     .office :focus-visible { outline-color: #dfcfaf; }
+
+    #form-status:empty, #form-error:empty { position: absolute; }
+    #form-status { color: var(--muted); }
+    #form-error { color: #8a2929; }
+
     @media (max-width: 48rem) {
-      .layout { grid-template-columns: minmax(0, 1fr); margin-block: 1rem; }
-    }
-    @media (max-width: 34rem) {
+      .layout {
+        grid-template-columns: minmax(0, 1fr);
+        margin-block: .75rem;
+      }
+
+      .office, .office .intro, .office address { display: contents; }
+      .office .intro::before { content: none; }
+
+      .office > header,
+      .office h1,
+      .office address > p:first-child {
+        padding-inline: 1.25rem;
+        background: var(--navy);
+        color: white;
+      }
+
+      .office > header { order: 1; padding-top: 1.125rem; }
+
+      .office h1 {
+        order: 2;
+        padding-block: 1rem .5rem;
+        font-size: clamp(1.5rem, 6vw, 2rem);
+      }
+
+      .office h1::before {
+        content: "";
+        display: block;
+        width: 2rem;
+        height: 2px;
+        margin-bottom: .65rem;
+        background: var(--gold);
+      }
+
+      .office address > p:first-child {
+        order: 3;
+        padding-bottom: .75rem;
+        font-size: .9375rem;
+      }
+
+      .office address a {
+        display: inline-flex;
+        align-items: center;
+        min-height: 44px;
+      }
+
+      .application { order: 4; padding: 1.25rem; }
+      .description { margin-bottom: 1rem; }
       .fields { grid-template-columns: minmax(0, 1fr); }
+
+      .application input:not([type="checkbox"]),
+      .application select,
+      .application textarea,
+      .application button { min-height: 48px; }
+
+      .office .summary,
+      .office .services,
+      .office address > p:last-child {
+        padding-inline: 1.25rem;
+        color: var(--navy);
+        background: var(--ivory);
+      }
+
+      .office .summary {
+        order: 5;
+        margin: 0;
+        padding-block: 1rem;
+        border-top: 1px solid var(--line);
+      }
+
+      .office .services { order: 6; padding-top: 0; border: 0; }
+      .office .services ul { margin-bottom: .75rem; color: inherit; }
+      .office .services li::marker { color: var(--gold); }
+      .office address > p:last-child { order: 7; padding-bottom: 1.25rem; }
     }
-    @media (max-width: 48rem) {
-  .layout { margin-block: .75rem; }
 
-  .office,
-  .office .intro,
-  .office address { display: contents; }
+    .completion {
+      display: grid;
+      min-height: 100vh;
+      place-items: center;
+      padding: 1rem;
+    }
 
-  .office .intro::before { content: none; }
+    .receipt {
+      width: min(100%, 34rem);
+      overflow: hidden;
+      border: 1px solid var(--line);
+      border-radius: 1rem;
+      background: white;
+      text-align: center;
+    }
 
-  .office > header,
-  .office h1,
-  .office address > p:first-child {
-    padding-inline: 1.25rem;
-    background: var(--navy);
-    color: white;
-  }
+    .receipt-header {
+      padding: 1.25rem 1rem;
+      border-bottom: 3px solid var(--gold);
+      background: var(--navy);
+      color: white;
+    }
 
-  .office > header {
-    order: 1;
-    padding-top: 1.125rem;
-  }
+    .receipt-body { padding: clamp(1rem, 5vw, 2.25rem); }
 
-  .office h1 {
-    order: 2;
-    padding-block: 1rem .5rem;
-    font-size: clamp(1.5rem, 6vw, 2rem);
-  }
+    .receipt-check {
+      display: grid;
+      place-items: center;
+      width: 3.5rem;
+      height: 3.5rem;
+      margin: 0 auto 1rem;
+      border-radius: 50%;
+      background: var(--navy);
+      color: white;
+      font-size: 1.75rem;
+    }
 
-  .office h1::before {
-    content: "";
-    display: block;
-    width: 2rem;
-    height: 2px;
-    margin-bottom: .65rem;
-    background: var(--gold);
-  }
+    #completion-heading { font-size: clamp(1.375rem, 4vw, 1.875rem); }
+    .receipt-message { margin-top: .65rem; color: var(--muted); }
 
-  .office address > p:first-child {
-    order: 3;
-    padding-bottom: .75rem;
-    font-size: .9375rem;
-  }
+    .contact {
+      margin-top: 1.5rem;
+      padding: .9rem 1rem;
+      border-radius: .5rem;
+      background: var(--ivory);
+      text-align: left;
+    }
 
-  .office address a {
-    display: inline-flex;
-    align-items: center;
-    min-height: 44px;
-  }
+    .contact h2 { font-size: 1rem; }
+    .contact dl { margin: .45rem 0 0; }
 
-  .application {
-    order: 4;
-    padding: 1.25rem;
-  }
+    .contact-row {
+      display: flex;
+      flex-wrap: wrap;
+      align-items: center;
+      justify-content: space-between;
+      gap: .15rem .75rem;
+    }
 
-  .description { margin-bottom: 1rem; }
-  .fields { grid-template-columns: minmax(0, 1fr); }
+    .contact-row + .contact-row { border-top: 1px solid var(--line); }
+    .contact dd { margin: 0 0 0 auto; }
 
-  .application input:not([type="checkbox"]),
-  .application select,
-  .application textarea,
-  .application button { min-height: 48px; }
+    .contact a {
+      display: inline-flex;
+      align-items: center;
+      min-height: 44px;
+      color: var(--navy);
+      font-size: 1.25rem;
+      font-weight: 700;
+      font-variant-numeric: tabular-nums;
+      text-decoration: none;
+      white-space: nowrap;
+    }
 
-  .office .summary,
-  .office .services,
-  .office address > p:last-child {
-    padding-inline: 1.25rem;
-    color: var(--navy);
-    background: var(--ivory);
-  }
+    .contact-address { margin-top: .5rem; color: var(--muted); }
 
-  .office .summary {
-    order: 5;
-    margin: 0;
-    padding-block: 1rem;
-    border-top: 1px solid var(--line);
-  }
+    .return-link {
+      display: grid;
+      place-items: center;
+      min-height: 48px;
+      margin-top: 1rem;
+      padding: .5rem 1rem;
+      border-radius: .4rem;
+      background: var(--navy);
+      color: white;
+      font-weight: 700;
+      text-decoration: none;
+    }
 
-  .office .services {
-    order: 6;
-    padding-top: 0;
-    border: 0;
-  }
-
-  .office .services ul {
-    margin-bottom: .75rem;
-    color: inherit;
-  }
-
-  .office .services li::marker { color: var(--gold); }
-
-  .office address > p:last-child {
-    order: 7;
-    padding-bottom: 1.25rem;
-  }
-}
+    .return-link:hover { background: #29435d; }
   </style>
 </head>
 <body>
-  <main class="layout">
+  <main id="application-page" class="layout">
     <section class="office" aria-labelledby="office-heading">
       <header>
         <p class="office-name">차근배 법무사 · 세무사 사무소</p>
@@ -275,7 +373,7 @@
       <h2 id="application-heading">온라인 상담신청</h2>
       <p class="description">문의 내용을 남겨주시면 확인 후 연락드리겠습니다.</p>
 
-      <form action="https://formspree.io/f/mwlbvwjj" method="post">
+      <form id="consultation-form" action="https://formspree.io/f/mwlbvwjj" method="post">
         <div class="fields">
           <div class="field">
             <label for="name">성명 <span class="status">선택</span></label>
@@ -326,8 +424,116 @@
         </section>
 
         <button type="submit">상담신청 보내기</button>
+        <p id="form-status" role="status"></p>
+        <p id="form-error" role="alert"></p>
       </form>
     </section>
   </main>
+
+  <main id="completion" class="completion" hidden aria-labelledby="completion-heading">
+    <article class="receipt">
+      <header class="receipt-header">
+        <p class="office-name">차근배 법무사 · 세무사 사무소</p>
+        <p class="english" lang="en">CHA LEGAL &amp; TAX OFFICE</p>
+      </header>
+
+      <div class="receipt-body">
+        <div class="receipt-check" aria-hidden="true">✓</div>
+        <h1 id="completion-heading" tabindex="-1">상담신청이 완료되었습니다.</h1>
+        <p class="receipt-message">
+          보내주신 상담 내용을 확인한 후 연락드리겠습니다.<br>
+          문의해 주셔서 감사합니다.
+        </p>
+
+        <section class="contact" aria-labelledby="contact-heading">
+          <h2 id="contact-heading">사무소 연락처</h2>
+          <dl>
+            <div class="contact-row">
+              <dt>사무실</dt>
+              <dd><a href="tel:0269513775">02-6951-3775</a></dd>
+            </div>
+            <div class="contact-row">
+              <dt>휴대전화</dt>
+              <dd><a href="tel:01026373776">010-2637-3776</a></dd>
+            </div>
+          </dl>
+          <p class="contact-address">서울 성동구 성수이로 118</p>
+        </section>
+
+        <a id="blog-return" class="return-link" hidden>블로그로 돌아가기</a>
+      </div>
+    </article>
+  </main>
+
+  <script>
+    // 따옴표 안에 운영 중인 블로그의 전체 HTTPS 주소를 넣으세요.
+    const blogUrl = "https://blog.naver.com/pstop";
+    const blogLink = document.querySelector("#blog-return");
+
+    if (blogUrl.startsWith("https://")) {
+      blogLink.href = blogUrl;
+      blogLink.hidden = false;
+    }
+
+    const form = document.querySelector("#consultation-form");
+    const submitButton = form.querySelector('button[type="submit"]');
+    const status = document.querySelector("#form-status");
+    const error = document.querySelector("#form-error");
+    const application = document.querySelector("#application-page");
+    const completion = document.querySelector("#completion");
+    const completionHeading = document.querySelector("#completion-heading");
+    let submitting = false;
+
+    form.addEventListener("submit", async (event) => {
+      event.preventDefault();
+      if (submitting) return;
+
+      submitting = true;
+      submitButton.disabled = true;
+      submitButton.textContent = "전송 중…";
+      error.textContent = "";
+      status.textContent = "상담신청을 전송하고 있습니다.";
+
+      try {
+        const response = await fetch(form.action, {
+          method: form.method.toUpperCase(),
+          body: new FormData(form),
+          headers: { Accept: "application/json" },
+          redirect: "error"
+        });
+
+        if (!response.ok) {
+          error.textContent = response.status === 429
+            ? "현재 신청을 접수할 수 없습니다. 잠시 후 다시 시도하거나 사무실로 연락해 주세요."
+            : "상담신청을 접수하지 못했습니다. 입력 내용을 확인하고 다시 시도해 주세요.";
+          return;
+        }
+
+        const result = await response.json();
+        const confirmed = result && !result.error && !result.errors &&
+          (result.ok === true ||
+            (result.ok !== false && typeof result.next === "string" && result.next.trim()));
+
+        if (!confirmed) {
+          error.textContent = "접수 결과를 확인하지 못했습니다. 다시 제출하기 전에 사무실로 문의해 주세요.";
+          return;
+        }
+
+        form.reset();
+        application.hidden = true;
+        completion.hidden = false;
+        document.title = "상담신청 완료 | 차근배 법무사 · 세무사 사무소";
+        window.scrollTo(0, 0);
+        completionHeading.focus({ preventScroll: true });
+      } catch {
+        error.textContent = "접수 결과를 확인하지 못했습니다. 다시 제출하기 전에 사무실로 문의해 주세요.";
+      } finally {
+        status.textContent = "";
+        submitButton.textContent = "상담신청 보내기";
+        submitButton.disabled = false;
+        submitting = false;
+      }
+    });
+  </script>
 </body>
 </html>
